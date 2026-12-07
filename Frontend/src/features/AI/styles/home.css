@@ -1,26 +1,327 @@
-@reference "tailwindcss";
+/* Main Container */
+.home-container {
+  min-height: 97vh;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 0;
+  color: #172b4d;
+}
 
+/* Header */
+.home-header {
+  text-align: center;
+  max-width: 700px;
+}
+
+.header-badge {
+  display: inline-block;
+  padding: 8px 14px;
+  background: #eaf2ff;
+  color: #2563eb;
+  border: 1px solid #d7e6ff;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 18px;
+}
+
+.home-header h1 {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.8px;
+  color: #172b4d;
+  margin-bottom: 16px;
+}
+
+.home-header h1 span {
+  color: #2563eb;
+}
+
+.home-header p {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #718096;
+}
+
+/* Main Form */
 #main {
-  @apply min-h-screen w-full flex justify-center items-center p-4 gap-2;
+  background: #ffffff;
+  border: 1px solid #e5edf8;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 12px 45px rgba(35, 82, 150, 0.07);
+}
 
-  #label {
-    @apply text-xl font-normal;
+/* Section Heading */
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #172b4d;
+}
+
+.section-heading p {
+  font-size: 13px;
+  color: #889bb4;
+}
+
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #eff5ff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Resume Upload */
+.upload-section {
+  margin-bottom: 35px;
+}
+
+.upload-area {
+  min-height: 125px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border: 2px dashed #c6d8f5;
+  border-radius: 14px;
+  background: #f8fbff;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.upload-area:hover {
+  border-color: #2563eb;
+  background: #f0f6ff;
+}
+
+.upload-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 55px;
+  height: 55px;
+  border-radius: 13px;
+  background: #e5efff;
+  color: #2563eb;
+}
+
+.upload-content {
+  min-width: 0;
+}
+
+.upload-content h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #243b60;
+  margin-bottom: 7px;
+  overflow-wrap: anywhere;
+}
+
+.upload-content p {
+  font-size: 12px;
+  color: #8a9bb3;
+}
+
+
+/* Description Grid */
+.description-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.input-card {
+  min-width: 0;
+  padding: 18px;
+  background: #ffffff;
+  border: 1px solid #e6edf7;
+  border-radius: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.input-card:focus-within {
+  border-color: #8bb5ff;
+}
+
+.input-card textarea {
+  width: 100%;
+  min-height: 210px;
+  resize: vertical;
+  padding: 15px;
+  border: 1px solid #e1e8f2;
+  border-radius: 10px;
+  outline: none;
+  background: #f9fbfe;
+  color: #243b60;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.7;
+  transition: 0.2s ease;
+}
+
+.input-card textarea::placeholder {
+  color: #a5b2c5;
+}
+
+.input-card textarea:focus {
+  border-color: #4385f5;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.character-count {
+  display: block;
+  text-align: right;
+  margin-top: 10px;
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Submit Section */
+.submit-section {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.submit-info {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #8493a9;
+  font-size: 12px;
+}
+
+.info-dot {
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #22c55e;
+  opacity: 0;
+  animation: blink 2s ease-in-out infinite;
+}
+
+#generate-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 22px;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 5px 15px rgba(37, 99, 235, 0.2);
+  transition: 0.25s ease;
+}
+
+#generate-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.25);
+}
+
+#generate-btn:active {
+  transform: translateY(0);
+}
+
+.button-arrow {
+  font-size: 19px;
+  margin-left: 4px;
+}
+
+/* blink animation */
+@keyframes blink {
+  from{
+    opacity: 0;
   }
-  #left {
-    @apply w-1/2 h-full flex flex-col justify-center;
+  to{
+    opacity: 1;
   }
-  #right {
-    @apply w-1/2 h-full flex flex-col justify-center;
-  }
-  textarea {
-    @apply border border-gray-500/70 rounded-lg p-1 text-sm;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .home-container {
+    padding: 40px 0;
   }
 
-  #upload-btn {
-    @apply cursor-pointer shadow-md text-white inset-shadow-sm/20 flex justify-center items-center p-2 border rounded-full px-3.5 py-1.5  bg-cyan-400 font-medium text-base shadow-cyan-400/40  inset-shadow-cyan-600  absolute top-1.5 right-1 active:bg-cyan-500 transition;
+  #main {
+    padding: 22px;
+  }
+
+  .description-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .submit-section {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   #generate-btn {
-    @apply cursor-pointer shadow-md text-white inset-shadow-sm/20 absolute bottom-1/4 border border-transparent px-5 py-2 rounded-full bg-blue-500  font-semibold shadow-blue-500/80  inset-shadow-blue-700 hover:shadow-lg transition ease-in hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-sm flex items-center gap-1.5 pl-4;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-header {
+    margin-bottom: 30px;
+  }
+
+  .home-header h1 {
+    letter-spacing: -1px;
+  }
+
+  #main {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .upload-area {
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .upload-content {
+    flex-basis: calc(100% - 70px);
+  }
+
+  .browse-btn {
+    width: 100%;
+    text-align: center;
+  }
+
+  .input-card {
+    padding: 16px;
+  }
+
+  .submit-info {
+    line-height: 1.5;
   }
 }

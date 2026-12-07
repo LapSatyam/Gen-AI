@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { string } from "zod";
 
 /**
  *  - job description
@@ -91,7 +92,6 @@ const interviewReportSchema = new mongoose.Schema(
     behavioralQuestions: [questionSchema],
     skillGaps: [skillGapSchema],
     preparationPlan: [preparationPlanSchema],
-
     user: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
