@@ -18,7 +18,7 @@ export const generateInterviewReport = async ({
   formData.append("selfDescription", selfDescription);
   formData.append("resume", resumeFile);
 
-  const { data } = await api.post("/api/interview/", formData, {
+  const {data} = await api.post("/api/interview/", formData, {
     headers: {
       "Content-Type": "multipart/form-data",
     },

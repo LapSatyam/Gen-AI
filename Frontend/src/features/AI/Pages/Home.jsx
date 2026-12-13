@@ -1,14 +1,39 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import "../styles/home.css";
+import { useInterview } from "../hooks/useInterview";
+import { useNavigate } from "react-router";
 
 const Home = () => {
+  const navigate = useNavigate();
+
   const [selfDescription, setSelfDescription] = useState("");
   const [jobDescription, setJobDescription] = useState("");
   const [resume, setResume] = useState(null);
 
-  const handleSubmit = (e) => {
+  const resumeInputRef = useRef();
+
+  const { loading, generateReport } = useInterview();
+
+  const handleGenerateReport = async (e) => {
     e.preventDefault();
+
+    const resumeFile = resumeInputRef.current.files[0];
+    const data = await generateReport({
+      jobDescription,
+      selfDescription,
+      resumeFile,
+    });
+
+    navigate(`/interview/${data._id}`);
   };
+
+  if (loading) {
+    return (
+      <main>
+        <h1>Loading your Interview plan...</h1>
+      </main>
+    );
+  }
 
   return (
     <main className="home-container">
@@ -26,7 +51,7 @@ const Home = () => {
         </p>
       </section>
 
-      <form id="main" onSubmit={handleSubmit}>
+      <form id="main" onSubmit={handleGenerateReport}>
         {/* Resume Upload */}
         <div className="upload-section">
           <div className="section-heading">
@@ -61,13 +86,15 @@ const Home = () => {
             </div>
 
             <input
+              ref={resumeInputRef}
               type="file"
-              hidden
               name="resume"
               id="resume"
               accept=".pdf,application/pdf"
-              onChange={(e) => setResume(e.target.files[0] || null)}
-              required
+              className="sr-only"
+              onChange={({ target }) => {
+                setResume(target.files[0]);
+              }}
             />
           </label>
         </div>
